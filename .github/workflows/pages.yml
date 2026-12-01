@@ -22,17 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Enable GitHub Pages if needed
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set +e
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow
-          status=$?
-          set -e
-          # 201 created, 409 already exists, or other — continue either way
-          echo "pages_enable_exit=$status"
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Stage site files
         run: |
           mkdir -p _site
